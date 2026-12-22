@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "2W0vqn3l4uM=",
+  "dgSpecHash": "ZWDUtNM1ZHk=",
   "success": true,
-  "projectFilePath": "C:\\Users\\etoki\\Documents\\SUAI_09.03.02\\7_semester\\3D\\3D-3-lr\\3D-3-lr.csproj",
+  "projectFilePath": "C:\\Users\\etoki\\Documents\\SUAI_09.03.02\\7_semester\\3D\\SUAI_09_03_02 - 3D - 2026\\3D-3-lr\\3D-3-lr.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\etoki\\.nuget\\packages\\opentk\\4.9.4\\opentk.4.9.4.nupkg.sha512",
     "C:\\Users\\etoki\\.nuget\\packages\\opentk.audio.openal\\4.9.4\\opentk.audio.openal.4.9.4.nupkg.sha512",

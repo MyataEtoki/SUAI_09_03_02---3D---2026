@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("3D-3-lr")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1e12d80d443cef6bb6f964d2e353316e14e0431b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0eb2d2ecf542243641c427019c00880dc4d31632")]
 [assembly: System.Reflection.AssemblyProductAttribute("3D-3-lr")]
 [assembly: System.Reflection.AssemblyTitleAttribute("3D-3-lr")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

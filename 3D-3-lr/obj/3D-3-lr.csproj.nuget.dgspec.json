@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\etoki\\Documents\\SUAI_09.03.02\\7_semester\\3D\\3D-3-lr\\3D-3-lr.csproj": {}
+    "C:\\Users\\etoki\\Documents\\SUAI_09.03.02\\7_semester\\3D\\SUAI_09_03_02 - 3D - 2026\\3D-3-lr\\3D-3-lr.csproj": {}
   },
   "projects": {
-    "C:\\Users\\etoki\\Documents\\SUAI_09.03.02\\7_semester\\3D\\3D-3-lr\\3D-3-lr.csproj": {
+    "C:\\Users\\etoki\\Documents\\SUAI_09.03.02\\7_semester\\3D\\SUAI_09_03_02 - 3D - 2026\\3D-3-lr\\3D-3-lr.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\etoki\\Documents\\SUAI_09.03.02\\7_semester\\3D\\3D-3-lr\\3D-3-lr.csproj",
+        "projectUniqueName": "C:\\Users\\etoki\\Documents\\SUAI_09.03.02\\7_semester\\3D\\SUAI_09_03_02 - 3D - 2026\\3D-3-lr\\3D-3-lr.csproj",
         "projectName": "3D-3-lr",
-        "projectPath": "C:\\Users\\etoki\\Documents\\SUAI_09.03.02\\7_semester\\3D\\3D-3-lr\\3D-3-lr.csproj",
+        "projectPath": "C:\\Users\\etoki\\Documents\\SUAI_09.03.02\\7_semester\\3D\\SUAI_09_03_02 - 3D - 2026\\3D-3-lr\\3D-3-lr.csproj",
         "packagesPath": "C:\\Users\\etoki\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\etoki\\Documents\\SUAI_09.03.02\\7_semester\\3D\\3D-3-lr\\obj\\",
+        "outputPath": "C:\\Users\\etoki\\Documents\\SUAI_09.03.02\\7_semester\\3D\\SUAI_09_03_02 - 3D - 2026\\3D-3-lr\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Programs\\Microsoft Visual Studio\\Shared\\NuGetPackages"
