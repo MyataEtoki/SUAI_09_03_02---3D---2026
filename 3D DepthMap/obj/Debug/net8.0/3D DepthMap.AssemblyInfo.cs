@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("3D DepthMap")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+84624bab556a7386ff4aada23e0f627972e3b733")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7e6fc8af7156c70feac3e2b4e0d8196a75850561")]
 [assembly: System.Reflection.AssemblyProductAttribute("3D DepthMap")]
 [assembly: System.Reflection.AssemblyTitleAttribute("3D DepthMap")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

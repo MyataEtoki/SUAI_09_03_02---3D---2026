@@ -1,49 +1,67 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.IO;
+using System.Numerics;
 
 class Program
 {
     [STAThread]
     static int Main(string[] args)
     {
-        string inputPath = args.Length > 0 ? args[0] : "DepthMap_11.dat";
-        string outputPath = args.Length > 1 ? args[1] : "Result.stl";
+        string configPath = args.Length > 0 ? args[0] : "config.json";
 
         try
         {
             var sw = Stopwatch.StartNew();
 
-            // 1. File -> Memory (аналог fread, один проход, без потоков)
-            byte[] raw = new FileReader().ReadToMemory(inputPath);
-            Console.WriteLine($"[1] Считано байт: {raw.Length} ({sw.ElapsedMilliseconds} мс)");
+            // 1. Р§РёС‚Р°РµРј РєРѕРЅС„РёРіСѓСЂР°С†РёСЋ
+            var cfg = JsonConfig.Load(configPath);
+            Console.WriteLine($"[1] РљРѕРЅС„РёРі Р·Р°РіСЂСѓР¶РµРЅ: РјРѕРґРµР»СЊ={cfg.ReflectionModel.Type}, " +
+                              $"РІС‹С…РѕРґ={cfg.Output.Width}x{cfg.Output.Height}");
 
-            // 2. Memory -> DepthMap (валидация внутри, при неверных данных — сразу исключение)
+            // 2. Р§РёС‚Р°РµРј РєР°СЂС‚Сѓ РіР»СѓР±РёРЅС‹
+            byte[] raw = new FileReader().ReadToMemory(cfg.Input.FileName);
             DepthMap dm = DepthMap.FromMemory(raw);
-            Console.WriteLine($"[2] Карта глубины: {dm.Width}x{dm.Height} ({sw.ElapsedMilliseconds} мс)");
+            Console.WriteLine($"[2] РљР°СЂС‚Р° РіР»СѓР±РёРЅС‹: {dm.Width}x{dm.Height} ({sw.ElapsedMilliseconds} РјСЃ)");
 
-            // 3. DepthMap -> PointPolygon (контейнер в памяти, строится ОДИН раз)
-            List<Triangle> pointPolygon = new MeshBuilder().BuildFromDepthMap(dm);
-            Console.WriteLine($"[3] Треугольников: {pointPolygon.Count} ({sw.ElapsedMilliseconds} мс)");
+            // 3. РЎС‚СЂРѕРёРј РјРµС€
+            List<Triangle> mesh = new MeshBuilder().BuildFromDepthMap(dm);
+            Console.WriteLine($"[3] РўСЂРµСѓРіРѕР»СЊРЅРёРєРѕРІ: {mesh.Count} ({sw.ElapsedMilliseconds} РјСЃ)");
 
-            if (pointPolygon.Count == 0)
-                throw new InvalidDataException("Оболочка пуста: все значения глубины равны нулю.");
+            if (mesh.Count == 0) throw new InvalidOperationException("РњРµС€ РїСѓСЃС‚");
 
-            // 4. PointPolygon -> .stl (ASCII)
-            new StlExporter().Export(pointPolygon, outputPath);
-            Console.WriteLine($"[4] Экспорт: {Path.GetFullPath(outputPath)} ({sw.ElapsedMilliseconds} мс)");
+            // 4. РќР°СЃС‚СЂР°РёРІР°РµРј СЃС†РµРЅСѓ
+            var camera = new Camera(cfg.Camera);
+            var light = new Light(cfg.Light);
+            Vector3 baseColor = new Vector3(0.85f, 0.82f, 0.75f);
+            var model = ReflectionModelFactory.Create(cfg.ReflectionModel, cfg.Light.Ambient, baseColor);
 
-            // 5. Тот же контейнер -> визуализация (повторной обработки карты нет)
-            using (var viz = new OpenGLVisualizer(pointPolygon))
-                viz.Run();
+            // 5. Р РµРЅРґРµСЂРёРј РїРѕРїРёРєСЃРµР»СЊРЅРѕ
+            Console.WriteLine($"[4] Р РµРЅРґРµСЂРёРЅРі ({cfg.ReflectionModel.Type})...");
+            var tracer = new RayTracer(mesh);
+            byte[] pixels = tracer.Render(camera, light, model, cfg.Output.Width, cfg.Output.Height);
+            Console.WriteLine($"[4] РћС‚СЂРµРЅРґРµСЂРµРЅРѕ Р·Р° {sw.ElapsedMilliseconds} РјСЃ");
+
+            // 6. РЎРѕС…СЂР°РЅСЏРµРј РІ BMP
+            BmpWriter.Write(cfg.Output.FileName, pixels, cfg.Output.Width, cfg.Output.Height);
+            Console.WriteLine($"[5] BMP СЃРѕС…СЂР°РЅС‘РЅ: {System.IO.Path.GetFullPath(cfg.Output.FileName)}");
+
+            // 7. Р­РєСЃРїРѕСЂС‚ РѕР±РѕР»РѕС‡РєРё РІ РІС‹Р±СЂР°РЅРЅС‹Р№ С„РѕСЂРјР°С‚
+            string shellFileName = Path.GetFileNameWithoutExtension(cfg.Output.FileName) + "." + cfg.Output.Format;
+            var exporter = ShellExporterFactory.Create(cfg.Output.Format);
+            exporter.Export(mesh, shellFileName); // mesh вЂ” РёСЃС…РѕРґРЅС‹Р№, РЅРµ РЅРѕСЂРјР°Р»РёР·РѕРІР°РЅРЅС‹Р№!
+            Console.WriteLine($"[6] РћР±РѕР»РѕС‡РєР° СЌРєСЃРїРѕСЂС‚РёСЂРѕРІР°РЅР°: {Path.GetFullPath(shellFileName)} (С„РѕСЂРјР°С‚ {cfg.Output.Format})");
+
+            // 8. РџРѕРєР°Р·С‹РІР°РµРј РЅР° СЌРєСЂР°РЅРµ
+            using var canvas = new CanvasWindow(pixels, cfg.Output.Width, cfg.Output.Height);
+            canvas.Run();
 
             return 0;
         }
         catch (Exception ex)
         {
             Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine("ОШИБКА: " + ex.Message);
+            Console.WriteLine("РћРЁРР‘РљРђ: " + ex.Message);
             Console.ResetColor();
             return 1;
         }
